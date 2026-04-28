@@ -133,7 +133,7 @@ Add screenshots to `media/screenshots/` and link them:
 -
 
 ## Submission Media Links
-- GitHub Repository: [REPLACE_WITH_GITHUB_REPO_LINK](https://github.com/)
+- GitHub Repository: [REPLACE_WITH_GITHUB_REPO_LINK](https://github.com/AnvarZamirov/OOP_3)
 - PowerPoint Presentation: [REPLACE_WITH_PRESENTATION_LINK]()[Campus Course Tracker - Anvar Final.pdf](Campus%20Course%20Tracker%20-%20Anvar%20Final.pdf)
 - Database Export / SQL Docs: [Database Export](https://drive.google.com/file/d/1ABCXYZ123/view?usp=sharing)
 
