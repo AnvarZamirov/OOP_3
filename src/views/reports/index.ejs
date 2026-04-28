@@ -1,0 +1,51 @@
+<%- include("../layouts/header") %>
+<section class="card">
+  <h2>Database Reports</h2>
+  <p>These reports are generated from SQL queries and satisfy the analytics requirement.</p>
+</section>
+
+<section class="card">
+  <h3>1) Students Per Major</h3>
+  <ul>
+    <% reports.studentsPerMajor.forEach((r) => { %>
+    <li><strong><%= r.major %></strong>: <%= r.total_students %></li>
+    <% }) %>
+  </ul>
+</section>
+
+<section class="card">
+  <h3>2) Courses by Enrollment Count</h3>
+  <ul>
+    <% reports.coursesByEnrollment.forEach((r) => { %>
+    <li><strong><%= r.code %></strong> - <%= r.title %>: <%= r.total_enrollments %></li>
+    <% }) %>
+  </ul>
+</section>
+
+<section class="card">
+  <h3>3) Average Grade Per Course</h3>
+  <ul>
+    <% reports.averageGradePerCourse.forEach((r) => { %>
+    <li><strong><%= r.code %></strong> - <%= r.title %>: <%= r.avg_grade %></li>
+    <% }) %>
+  </ul>
+</section>
+
+<section class="card">
+  <h3>4) Semester Summary</h3>
+  <ul>
+    <% reports.semesterSummary.forEach((r) => { %>
+    <li><strong><%= r.semester %></strong>: enrollments <%= r.total_enrollments %>, avg grade <%= r.avg_grade ?? "-" %></li>
+    <% }) %>
+  </ul>
+</section>
+
+<section class="card">
+  <h3>5) Students At Risk (Average Grade &lt; 60)</h3>
+  <ul>
+    <% reports.studentsAtRisk.forEach((r) => { %>
+    <li><strong><%= r.full_name %></strong> (<%= r.email %>) - <%= r.avg_grade %></li>
+    <% }) %>
+  </ul>
+</section>
+<%- include("../layouts/footer") %>

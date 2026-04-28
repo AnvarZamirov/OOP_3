@@ -1,0 +1,52 @@
+<%- include("../layouts/header") %>
+<section class="card">
+  <h2>Courses</h2>
+  <% if (error) { %><p class="alert error"><%= error %></p><% } %>
+  <% if (success) { %><p class="alert success"><%= success %></p><% } %>
+
+  <form method="post" action="/courses" class="grid-form">
+    <input name="title" placeholder="Course title" required />
+    <input name="code" placeholder="Course code" required />
+    <input name="credits" type="number" min="1" max="6" placeholder="Credits" required />
+    <button type="submit">Add Course</button>
+  </form>
+</section>
+
+<section class="card">
+  <h3>Course List</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Code</th>
+          <th>Credits</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% courses.forEach((c) => { %>
+        <tr>
+          <td><%= c.id %></td>
+          <td><%= c.title %></td>
+          <td><%= c.code %></td>
+          <td><%= c.credits %></td>
+          <td>
+            <form method="post" action="/courses/<%= c.id %>/update" class="inline-form">
+              <input name="title" value="<%= c.title %>" required />
+              <input name="code" value="<%= c.code %>" required />
+              <input name="credits" type="number" min="1" max="6" value="<%= c.credits %>" required />
+              <button type="submit">Update</button>
+            </form>
+            <form method="post" action="/courses/<%= c.id %>/delete">
+              <button class="danger" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>
+<%- include("../layouts/footer") %>

@@ -1,0 +1,74 @@
+<%- include("../layouts/header") %>
+<section class="card">
+  <h2>Enrollments</h2>
+  <% if (error) { %><p class="alert error"><%= error %></p><% } %>
+  <% if (success) { %><p class="alert success"><%= success %></p><% } %>
+
+  <form method="post" action="/enrollments" class="grid-form">
+    <select name="student_id" required>
+      <option value="">Select student</option>
+      <% students.forEach((s) => { %>
+      <option value="<%= s.id %>"><%= s.full_name %></option>
+      <% }) %>
+    </select>
+    <select name="course_id" required>
+      <option value="">Select course</option>
+      <% courses.forEach((c) => { %>
+      <option value="<%= c.id %>"><%= c.code %> - <%= c.title %></option>
+      <% }) %>
+    </select>
+    <input name="semester" placeholder="Semester (e.g. Spring 2026)" required />
+    <input name="grade" type="number" min="0" max="100" step="0.1" placeholder="Grade (optional)" />
+    <button type="submit">Add Enrollment</button>
+  </form>
+</section>
+
+<section class="card">
+  <h3>Enrollment List</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Student</th>
+          <th>Course</th>
+          <th>Semester</th>
+          <th>Grade</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% enrollments.forEach((e) => { %>
+        <tr>
+          <td><%= e.id %></td>
+          <td><%= e.student_name %></td>
+          <td><%= e.course_code %> - <%= e.course_title %></td>
+          <td><%= e.semester %></td>
+          <td><%= e.grade === null ? "-" : e.grade %></td>
+          <td>
+            <form method="post" action="/enrollments/<%= e.id %>/update" class="inline-form">
+              <select name="student_id" required>
+                <% students.forEach((s) => { %>
+                <option value="<%= s.id %>" <%= s.id === e.student_id ? "selected" : "" %>><%= s.full_name %></option>
+                <% }) %>
+              </select>
+              <select name="course_id" required>
+                <% courses.forEach((c) => { %>
+                <option value="<%= c.id %>" <%= c.id === e.course_id ? "selected" : "" %>><%= c.code %></option>
+                <% }) %>
+              </select>
+              <input name="semester" value="<%= e.semester %>" required />
+              <input name="grade" type="number" min="0" max="100" step="0.1" value="<%= e.grade ?? "" %>" />
+              <button type="submit">Update</button>
+            </form>
+            <form method="post" action="/enrollments/<%= e.id %>/delete">
+              <button class="danger" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>
+<%- include("../layouts/footer") %>

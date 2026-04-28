@@ -1,0 +1,52 @@
+<%- include("../layouts/header") %>
+<section class="card">
+  <h2>Students</h2>
+  <% if (error) { %><p class="alert error"><%= error %></p><% } %>
+  <% if (success) { %><p class="alert success"><%= success %></p><% } %>
+
+  <form method="post" action="/students" class="grid-form">
+    <input name="full_name" placeholder="Full name" required />
+    <input name="email" type="email" placeholder="Email" required />
+    <input name="major" placeholder="Major" required />
+    <button type="submit">Add Student</button>
+  </form>
+</section>
+
+<section class="card">
+  <h3>Student List</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Major</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% students.forEach((s) => { %>
+        <tr>
+          <td><%= s.id %></td>
+          <td><%= s.full_name %></td>
+          <td><%= s.email %></td>
+          <td><%= s.major %></td>
+          <td>
+            <form method="post" action="/students/<%= s.id %>/update" class="inline-form">
+              <input name="full_name" value="<%= s.full_name %>" required />
+              <input name="email" value="<%= s.email %>" required />
+              <input name="major" value="<%= s.major %>" required />
+              <button type="submit">Update</button>
+            </form>
+            <form method="post" action="/students/<%= s.id %>/delete">
+              <button class="danger" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>
+<%- include("../layouts/footer") %>
